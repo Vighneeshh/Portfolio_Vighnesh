@@ -51,18 +51,18 @@ export function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {portfolio.navigation.map((link) => (
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
-                className="group relative px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="group relative px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground xl:px-4"
               >
                 <span className={active === link.id ? "text-foreground" : undefined}>
                   {link.label}
                 </span>
                 <span
-                  className={`absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-foreground to-transparent transition-transform duration-300 group-hover:scale-x-100 ${
+                  className={`absolute inset-x-3 -bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-foreground to-transparent transition-transform duration-300 group-hover:scale-x-100 xl:inset-x-4 ${
                     active === link.id ? "scale-x-100" : ""
                   }`}
                 />
@@ -73,7 +73,7 @@ export function Navbar() {
 
         <a
           href="#contact"
-          className="hidden rounded-full border border-border bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_-5px_oklch(0.55_0.22_350/0.6)] md:inline-flex"
+          className="hidden rounded-full border border-border bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_-5px_oklch(0.55_0.22_350/0.6)] lg:inline-flex"
         >
           Let's Talk
         </a>
@@ -81,7 +81,7 @@ export function Navbar() {
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-card md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-card lg:hidden"
         >
           {open ? <HiX size={20} /> : <HiMenu size={20} />}
         </button>
@@ -93,7 +93,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-border md:hidden"
+            className="overflow-hidden border-t border-border lg:hidden"
             style={{ backgroundColor: "oklch(0.1 0.02 350 / 0.95)" }}
           >
             <ul className="flex flex-col p-4">

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SiLeetcode, SiCodeforces, SiCodechef } from "react-icons/si";
+import { SiLeetcode, SiCodeforces, SiGeeksforgeeks } from "react-icons/si";
 import { HiArrowUpRight } from "react-icons/hi2";
 import type { ComponentType } from "react";
 import { portfolio } from "@/config/portfolio";
@@ -21,26 +21,29 @@ const PLATFORM_META: Record<
     Icon: SiLeetcode,
     statLabels: {
       problemsSolved: "Problems Solved",
+      peakRating: "Peak Rating",
       contestRating: "Contest Rating",
-      globalRank: "Global Rank",
+      topPercentile: "Global Standing",
+      badge: "Badge",
     },
   },
   codeforces: {
     displayName: "Codeforces",
     Icon: SiCodeforces,
     statLabels: {
+      problemsSolved: "Problems Solved",
       currentRating: "Current Rating",
       maxRating: "Max Rating",
-      rank: "Rank",
+      rank: "Max Rank",
     },
   },
-  codechef: {
-    displayName: "CodeChef",
-    Icon: SiCodechef,
+  gfg: {
+    displayName: "GeeksforGeeks",
+    Icon: SiGeeksforgeeks,
     statLabels: {
-      rating: "Rating",
-      stars: "Stars",
-      division: "Division",
+      codingScore: "Coding Score",
+      problemsSolved: "Problems Solved",
+      instituteRank: "Institute Rank",
     },
   },
 };

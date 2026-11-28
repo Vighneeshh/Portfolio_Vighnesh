@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiCopy, FiCheck } from "react-icons/fi";
 import type { ComponentType } from "react";
 import { portfolio } from "@/config/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -14,17 +14,17 @@ interface ContactItem {
   label: string;
   value: string;
   href: string | null;
+  copyValue?: string;
 }
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [copied, setCopied] = useState(false);
   // Gmail-compose link prefilled with the visitor's message, offered when delivery fails
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   const { personal, socials, contact, sections } = portfolio;
 
-  // A plain email address in the config is delivered through FormSubmit's AJAX API;
-  // a full URL (e.g. a Formspree endpoint) is used as-is.
   const formEndpoint =
     contact.formEndpoint && !contact.formEndpoint.startsWith("http")
       ? `https://formsubmit.co/ajax/${contact.formEndpoint}`
@@ -35,17 +35,51 @@ export function Contact() {
       Icon: FiMail,
       label: "Email",
       value: personal.email,
-      // Gmail compose instead of mailto: — mailto silently does nothing when no desktop mail client is configured
       href: `https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}`,
+      copyValue: personal.email,
     },
+    ...(personal.phone
+      ? [
+          {
+            Icon: FiPhone,
+            label: "Phone",
+            value: personal.phone,
+            href: `tel:${personal.phone.replace(/\s+/g, "")}`,
+          },
+        ]
+      : []),
     ...(socials.github
-      ? [{ Icon: FiGithub, label: "GitHub", value: socials.github.replace(/^https?:\/\//, ""), href: socials.github }]
+      ? [
+          {
+            Icon: FiGithub,
+            label: "GitHub",
+            value: socials.github.replace(/^https?:\/\//, ""),
+            href: socials.github,
+          },
+        ]
       : []),
     ...(socials.linkedin
-      ? [{ Icon: FiLinkedin, label: "LinkedIn", value: socials.linkedin.replace(/^https?:\/\//, ""), href: socials.linkedin }]
+      ? [
+          {
+            Icon: FiLinkedin,
+            label: "LinkedIn",
+            value: socials.linkedin.replace(/^https?:\/\//, ""),
+            href: socials.linkedin,
+          },
+        ]
       : []),
     { Icon: FiMapPin, label: "Location", value: personal.location, href: null },
   ];
+
+  async function handleCopy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -76,8 +110,6 @@ export function Contact() {
           body: data,
         });
         if (!res.ok) throw new Error("Failed");
-        // FormSubmit reports failures (e.g. a form pending activation) with HTTP 200
-        // and success:"false" in the body — surface those as errors, not fake successes.
         const json = await res.json().catch(() => null);
         if (json && String(json.success) === "false") {
           console.warn("Form delivery failed:", json.message);
@@ -120,13 +152,13 @@ export function Contact() {
                 {sections.contact.reachMeLabel}
               </h3>
               <ul className="mt-8 space-y-5">
-                {contactItems.map(({ Icon, label, value, href }) => {
+                {contactItems.map(({ Icon, label, value, href, copyValue }) => {
                   const inner = (
                     <div className="flex items-start gap-4">
                       <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-card text-accent">
                         <Icon size={16} />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <div className="text-xs uppercase tracking-wider text-muted-foreground">
                           {label}
                         </div>
@@ -135,18 +167,31 @@ export function Contact() {
                     </div>
                   );
                   return (
-                    <li key={label}>
-                      {href ? (
-                        <a
-                          href={href}
-                          target={href.startsWith("http") ? "_blank" : undefined}
-                          rel="noopener noreferrer"
-                          className="block rounded-xl transition-colors hover:bg-secondary/60"
+                    <li key={label} className="flex items-center justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        {href ? (
+                          <a
+                            href={href}
+                            target={href.startsWith("http") ? "_blank" : undefined}
+                            rel="noopener noreferrer"
+                            className="block rounded-xl transition-colors hover:bg-secondary/60"
+                          >
+                            {inner}
+                          </a>
+                        ) : (
+                          inner
+                        )}
+                      </div>
+                      {copyValue && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(copyValue)}
+                          aria-label="Copy email address"
+                          title="Copy email"
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                         >
-                          {inner}
-                        </a>
-                      ) : (
-                        inner
+                          {copied ? <FiCheck size={14} className="text-accent" /> : <FiCopy size={14} />}
+                        </button>
                       )}
                     </li>
                   );
@@ -167,28 +212,34 @@ export function Contact() {
             <div className="space-y-5">
               <FormField label="Full Name" name="name" error={errors.name}>
                 <input
+                  id="name"
                   name="name"
                   type="text"
                   autoComplete="name"
+                  aria-invalid={!!errors.name}
                   className="input"
                   placeholder="Enter Name"
                 />
               </FormField>
               <FormField label="Email Address" name="email" error={errors.email}>
                 <input
+                  id="email"
                   name="email"
                   type="email"
                   autoComplete="email"
+                  aria-invalid={!!errors.email}
                   className="input"
                   placeholder="Enter Email"
                 />
               </FormField>
               <FormField label="Message" name="message" error={errors.message}>
                 <textarea
+                  id="message"
                   name="message"
                   rows={5}
+                  aria-invalid={!!errors.message}
                   className="input resize-none"
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about your project or opportunity..."
                 />
               </FormField>
 

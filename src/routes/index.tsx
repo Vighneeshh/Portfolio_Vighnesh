@@ -3,8 +3,10 @@ import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { CodingProfiles } from "@/components/sections/CodingProfiles";
+import { Experience } from "@/components/sections/Experience";
+import { Research } from "@/components/sections/Research";
 import { Projects } from "@/components/sections/Projects";
+import { CodingProfiles } from "@/components/sections/CodingProfiles";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { portfolio } from "@/config/portfolio";
@@ -12,8 +14,6 @@ import { portfolio } from "@/config/portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: portfolio.site.title },
-      { name: "description", content: portfolio.site.description },
       { property: "og:title", content: portfolio.site.title },
       { property: "og:description", content: portfolio.site.description },
       ...(portfolio.site.ogImage
@@ -31,8 +31,10 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <CodingProfiles />
+        <Experience />
+        <Research />
         <Projects />
+        <CodingProfiles />
         <About />
         <Contact />
       </main>

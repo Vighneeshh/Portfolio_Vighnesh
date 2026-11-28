@@ -16,7 +16,7 @@ export function Projects() {
           description={sections.projects.description}
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((proj, idx) => (
             <motion.article
               key={proj.title}
