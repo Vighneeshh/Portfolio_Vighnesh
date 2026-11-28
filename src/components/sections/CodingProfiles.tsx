@@ -83,11 +83,11 @@ export function CodingProfiles() {
                 viewport={viewport}
                 transition={{ delay: idx * 0.1 } as never}
                 whileHover={{ y: -6 }}
-                className="group relative overflow-hidden rounded-3xl p-8 glass-card transition-shadow hover:shadow-[0_30px_80px_-30px_oklch(0.55_0.22_350/0.5)]"
+                className="group relative overflow-hidden rounded-3xl p-8 glass-card transition-shadow hover:shadow-[0_30px_80px_-30px_oklch(0.62_0.16_162/0.45)]"
               >
                 <div
                   className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                  style={{ background: "oklch(0.55 0.22 350 / 0.5)" }}
+                  style={{ background: "oklch(0.62 0.16 162 / 0.4)" }}
                 />
 
                 <div className="relative flex items-start justify-between">

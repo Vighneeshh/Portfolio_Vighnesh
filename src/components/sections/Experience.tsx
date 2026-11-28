@@ -29,7 +29,7 @@ export function Experience() {
             >
               <div
                 className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                style={{ background: "oklch(0.55 0.22 350 / 0.35)" }}
+                style={{ background: "oklch(0.62 0.16 162 / 0.32)" }}
               />
 
               <div className="relative">

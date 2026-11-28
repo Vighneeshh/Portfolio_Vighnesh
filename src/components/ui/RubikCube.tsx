@@ -40,8 +40,8 @@ function Cubelet({ x, y, z }: { x: number; y: number; z: number }) {
           style={{
             transform: f.transform,
             background:
-              "linear-gradient(135deg, oklch(0.22 0.05 350 / 0.95), oklch(0.10 0.03 350 / 0.95))",
-            border: "1px solid oklch(1 0 0 / 0.10)",
+              "linear-gradient(135deg, oklch(0.22 0.03 162 / 0.96), oklch(0.11 0.015 160 / 0.96))",
+            border: "1px solid oklch(0.76 0.14 162 / 0.18)",
             boxShadow:
               "inset 0 0 24px oklch(0 0 0 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.08)",
             borderRadius: 6,
@@ -70,7 +70,7 @@ export function RubikCube() {
         className="absolute h-[28rem] w-[28rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, oklch(0.5 0.22 350 / 0.35), transparent 65%)",
+            "radial-gradient(circle, oklch(0.58 0.15 162 / 0.30), transparent 65%)",
         }}
       />
 

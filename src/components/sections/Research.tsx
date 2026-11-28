@@ -29,7 +29,7 @@ export function Research() {
             >
               <div
                 className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                style={{ background: "oklch(0.55 0.22 350 / 0.35)" }}
+                style={{ background: "oklch(0.62 0.16 162 / 0.32)" }}
               />
 
               <div className="relative">

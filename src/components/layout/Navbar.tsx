@@ -38,7 +38,7 @@ export function Navbar() {
         scrolled ? "border-b border-border/60 backdrop-blur-xl" : "border-b border-transparent"
       }`}
       style={{
-        backgroundColor: scrolled ? "oklch(0.12 0.03 350 / 0.7)" : "transparent",
+        backgroundColor: scrolled ? "oklch(0.12 0.016 160 / 0.78)" : "transparent",
       }}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
@@ -73,7 +73,7 @@ export function Navbar() {
 
         <a
           href="#contact"
-          className="hidden rounded-full border border-border bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_-5px_oklch(0.55_0.22_350/0.6)] lg:inline-flex"
+          className="hidden rounded-full border border-border bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_-5px_oklch(0.72_0.16_162/0.55)] lg:inline-flex"
         >
           Let's Talk
         </a>
@@ -94,7 +94,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden border-t border-border lg:hidden"
-            style={{ backgroundColor: "oklch(0.1 0.02 350 / 0.95)" }}
+            style={{ backgroundColor: "oklch(0.11 0.016 160 / 0.96)" }}
           >
             <ul className="flex flex-col p-4">
               {portfolio.navigation.map((link) => (

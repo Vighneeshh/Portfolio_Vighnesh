@@ -34,7 +34,7 @@ export function Projects() {
                   className="absolute inset-0 rounded-3xl"
                   style={{
                     background:
-                      "linear-gradient(135deg, oklch(0.55 0.22 350 / 0.3), transparent 50%, oklch(0.45 0.18 340 / 0.3))",
+                      "linear-gradient(135deg, oklch(0.72 0.16 162 / 0.35), transparent 50%, oklch(0.58 0.14 172 / 0.3))",
                     mask: "linear-gradient(#000, #000) content-box, linear-gradient(#000, #000)",
                     maskComposite: "exclude",
                     WebkitMask:
