@@ -158,6 +158,39 @@ export const portfolio = {
   // ── Projects ──────────────────────────────────────────────
   projects: [
     {
+      title: "Drone Security Analyst Agent",
+      description:
+        "AI security agent for a patrolling drone that fuses telemetry with video frames to track every entity across the day, learn the site's normal patterns, and raise deduplicated security & safety alerts with escalation. Features a frame-by-frame semantic index, a ReAct Q&A agent with cited frames, live SSE replay, and a Gemini VLM cascade that runs only on hard frames with full offline fallback.",
+      techStack: [
+        "Python",
+        "FastAPI",
+        "React",
+        "Gemini API",
+        "ReAct Agent",
+        "SSE",
+        "Docker",
+      ],
+      githubUrl: "https://github.com/Vighneeshh/Drone-Security-Agent",
+      liveUrl: "https://drone-security-agent-55nt.onrender.com",
+    },
+    {
+      title: "CRM Roles & Permission Management",
+      description:
+        "Multi-tenant mini-CRM where each organisation builds reusable permission templates — action rights, record-level lead visibility, and field-level hiding — with no hard-coded roles. Every rule is enforced on the backend, applies live without re-login, and is backed by an audit log and 47 attack-style API tests against real PostgreSQL.",
+      techStack: [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Prisma",
+        "Vitest",
+      ],
+      githubUrl:
+        "https://github.com/Vighneeshh/crm-rbac-assignment-Vighnesh-Gupta29",
+      liveUrl: "",
+    },
+    {
       title: "ContraScan AI",
       description:
         "Automated legal-compliance audit platform with an interactive RAG workspace. Built with FastAPI, React (Vite), and MySQL — featuring PDF parsing, vector embeddings via Gemini text-embedding-004, optimized in-MySQL Cosine Similarity search without an external vector DB, and real-time streaming chat via SSE.",
@@ -348,7 +381,7 @@ export const portfolio = {
       eyebrow: "Selected Work",
       title: "Projects I'm proud of",
       description:
-        "Full-stack builds spanning RAG legal tech, distributed ESP32 IoT automation, AI media aggregation, and interactive 3D web experiences.",
+        "Full-stack builds spanning AI drone-security agents, multi-tenant RBAC systems, RAG legal tech, distributed ESP32 IoT automation, AI media aggregation, and interactive 3D web experiences.",
     },
     profiles: {
       eyebrow: "Coding Profiles",
